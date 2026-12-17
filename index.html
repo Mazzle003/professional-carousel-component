@@ -4,50 +4,153 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-        rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
 
-        <title>Testimonials Slider</title>
+    <title>Testimonials Slider</title>
   </head>
+
   <body>
     <main
-        class="min-h-screen bg-[#fff] text-[#333] text-[1.4rem] md:text-[2rem] flex items-center justify-center font-[inter]">
-        <section class="slider">
-            <div
-                class="slider-1 max-w-[100%] md:max-w-[90rem] md:h-[52rem] bg-[url(/images/pattern-bg.svg)] bg-position-[center_top] bg-[length:30rem_30rem] md:bg-[length:58rem_51rem] bg-no-repeat md:bg-position-[right] text-[inherit] mx-auto my-[5rem] md:my-auto px-[1rem] text-center md:text-left flex flex-col md:flex-row md:items-center gap-[9rem] md:gap-[5rem]">
-                <div class="slider-img-box md:w-[50%] px-[1rem] md:order-last relative px-[1rem]">
-                    <div class="max-w-[100%] relative pt-[2.8rem] md:pt-[0]">
-                        <img class="testimonial-img max-w-[24rem] mx-auto md:max-w-[42rem] md:absolute md:top-[50%] md:-translate-y-[49%] md:left-[50%] md:-translate-x-[70%] rounded-[0.5rem] shadow-[0_1rem_5rem_-2rem_rgba(0,0,0,0.25)]"
-                            src="./images/image-tanya.jpg" alt="Tanya Sinclair Image" />
-                    </div>
-            
-                    <div
-                        class="carets w-[7rem] md:w-[9rem] bg-[#fff] flex items-center justify-between p-[1rem] rounded-[2rem] absolute top-[50%] translate-y-[300%] right-[50%] translate-x-1/2 md:top-[50%] md:translate-y-[500%] md:right-[50%] md:-translate-x-[180%] shadow-[0_1rem_5rem_rgba(0,0,0,0.3)]">
-                        <img src="./images/icon-prev.svg" alt="Backward Caret">
-                        <img src="./images/icon-next.svg" alt="Forward Caret">
-                    </div>
-                </div>
-                <div
-                    class="slider-text-box md:w-[50%] flex flex-col gap-[2rem] px-[2rem] md:pl-[3rem] md:pr-[0] relative md:order-first md:z-[5]">
-                    <img class="testimonial-quote max-w-[7rem] absolute top-[0] -translate-y-1/2 right-[50%] translate-x-1/2 md:left-[25%] md:-translate-x-1/3"
-                        src="./images/pattern-quotes.svg" alt="Quote Image">
-                    <p class="testimonial-text leading-[1.6]">
-                        “ I’ve been interested in coding for a while but never taken the jump, until now.
-                        I couldn’t recommend this course enough. I’m now in the job of my dreams and so
-                        excited about the future. ”
-                    </p>
-                    <div class="testimonial-details flex flex-col md:flex-row md:gap-[1rem]">
-                        <span class="testimonial-name text-[#202046] font-[700]">Tanya Sinclair</span>
-                        <span class="testimonial-job text-[#babacf]">UX Engineer</span>
-                    </div>
-                </div>
+      class="min-h-screen bg-[#fff] text-[#333] text-[1.4rem] md:text-[2rem] flex flex-col items-center justify-center font-[inter] relative"
+    >
+      <section
+        id="carousel"
+        class="slider max-w-screen md:max-w-[90rem] flex overflow-x-auto scrool-smoth snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+      >
+        <div
+          class="slider-1 max-w-full md:max-w-full md:h-[52rem] bg-[url(/images/pattern-bg.svg)] bg-position-[center_top] bg-[length:30rem_30rem] md:bg-[length:58rem_51rem] bg-no-repeat md:bg-position-[right] text-[inherit] mx-auto my-[5rem] md:my-auto px-[1rem] text-center md:text-left flex flex-col md:flex-row md:items-center gap-[9rem] md:gap-[5rem] shrink-0 snap-center"
+        >
+          <div
+            class="slider-img-box md:w-[50%] px-[1rem] md:order-last relative px-[1rem]"
+          >
+            <div class="max-w-[100%] relative pt-[2.8rem] md:pt-[0]">
+              <img
+                class="testimonial-img max-w-[24rem] mx-auto md:max-w-[42rem] md:absolute md:top-[50%] md:-translate-y-[49%] md:left-[50%] md:-translate-x-[70%] rounded-[0.5rem] shadow-[0_1rem_5rem_-2rem_rgba(0,0,0,0.25)]"
+                src="./images/image-tanya.jpg"
+                alt="Tanya Sinclair Image"
+              />
             </div>
-        </section>
+
+            <div
+              class="carets w-[7rem] md:w-[9rem] bg-[#fff] flex items-center justify-between p-[1rem] rounded-[2rem] absolute top-[50%] translate-y-[325%] right-[50%] translate-x-1/2 md:top-[50%] md:translate-y-[550%] md:right-[50%] md:-translate-x-[180%] shadow-[0_1rem_5rem_rgba(0,0,0,0.3)]"
+            >
+              <button class="btn-prev outline-none border-none cursor-pointer">
+                <img
+                  class="w-[1rem]"
+                  src="./images/icon-prev.svg"
+                  alt="Backward Caret"
+                />
+              </button>
+              <button class="btn-next outline-none border-none cursor-pointer">
+                <img
+                  class="w-[1rem]"
+                  src="./images/icon-next.svg"
+                  alt="Forward Caret"
+                />
+              </button>
+            </div>
+          </div>
+          <div
+            class="slider-text-box md:w-[50%] flex flex-col gap-[2rem] px-[2rem] md:pl-[3rem] md:pr-[0] relative md:order-first md:z-[5]"
+          >
+            <img
+              class="testimonial-quote max-w-[7rem] absolute top-[0] -translate-y-1/2 right-[50%] translate-x-1/2 md:left-[25%] md:-translate-x-1/3"
+              src="./images/pattern-quotes.svg"
+              alt="Quote Image"
+            />
+            <p class="testimonial-text leading-[1.6]">
+              “ I’ve been interested in coding for a while but never taken the
+              jump, until now. I couldn’t recommend this course enough. I’m now
+              in the job of my dreams and so excited about the future. ”
+            </p>
+            <div
+              class="testimonial-details flex flex-col md:flex-row md:gap-[1rem] text-[1.6rem]"
+            >
+              <span class="testimonial-name text-[#202046] font-[700]"
+                >Tanya Sinclair</span
+              >
+              <span class="testimonial-job text-[#babacf]">UX Engineer</span>
+            </div>
+          </div>
+        </div>
+        <div
+          class="slider-2 max-w-full md:max-w-full md:h-[52rem] bg-[url(/images/pattern-bg.svg)] bg-position-[center_top] bg-[length:30rem_30rem] md:bg-[length:58rem_51rem] bg-no-repeat md:bg-position-[right] text-[inherit] mx-auto my-[5rem] md:my-auto px-[1rem] text-center md:text-left flex flex-col md:flex-row md:items-center gap-[9rem] md:gap-[5rem] shrink-0 snap-center"
+        >
+          <div
+            class="slider-img-box md:w-[50%] px-[1rem] md:order-last relative px-[1rem]"
+          >
+            <div class="max-w-[100%] relative pt-[2.8rem] md:pt-[0]">
+              <img
+                class="testimonial-img max-w-[24rem] mx-auto md:max-w-[42rem] md:absolute md:top-[50%] md:-translate-y-[49%] md:left-[50%] md:-translate-x-[70%] rounded-[0.5rem] shadow-[0_1rem_5rem_-2rem_rgba(0,0,0,0.25)]"
+                src="./images/image-john.jpg"
+                alt="Tanya Sinclair Image"
+              />
+            </div>
+
+            <div
+              class="carets w-[7rem] md:w-[9rem] bg-[#fff] flex items-center justify-between p-[1rem] rounded-[2rem] absolute top-[50%] translate-y-[325%] right-[50%] translate-x-1/2 md:top-[50%] md:translate-y-[550%] md:right-[50%] md:-translate-x-[180%] shadow-[0_1rem_5rem_rgba(0,0,0,0.3)]"
+            >
+              <button class="btn-prev outline-none border-none cursor-pointer">
+                <img
+                  class="w-[1rem]"
+                  src="./images/icon-prev.svg"
+                  alt="Backward Caret"
+                />
+              </button>
+              <button class="btn-next outline-none border-none cursor-pointer">
+                <img
+                  class="w-[1rem]"
+                  src="./images/icon-next.svg"
+                  alt="Forward Caret"
+                />
+              </button>
+            </div>
+          </div>
+          <div
+            class="slider-text-box md:w-[50%] flex flex-col gap-[2rem] px-[2rem] md:pl-[3rem] md:pr-[0] relative md:order-first md:z-[5]"
+          >
+            <img
+              class="testimonial-quote max-w-[7rem] absolute top-[0] -translate-y-1/2 right-[50%] translate-x-1/2 md:left-[25%] md:-translate-x-1/3"
+              src="./images/pattern-quotes.svg"
+              alt="Quote Image"
+            />
+            <p class="testimonial-text leading-[1.6]">
+              “ If you want to lay the best foundation possible I’d recommend
+              taking this course. The depth the instructors go into is
+              incredible. I now feel so confident about starting up as a
+              professional developer. ”
+            </p>
+            <div
+              class="testimonial-details flex flex-col md:flex-row md:gap-[1rem] text-[1.6rem]"
+            >
+              <span class="testimonial-name text-[#202046] font-[700]"
+                >John Tarkpor</span
+              >
+              <span class="testimonial-job text-[#babacf]"
+                >Junior Front-end Developer</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nav Dots -->
+      <div class="flex items-center justify-between gap-2 mt-4">
+        <button
+          class="dot w-5 h-5 rounded-full bg-black cursor-pointer"
+        ></button>
+        <button
+          class="dot w-5 h-5 rounded-full bg-gray-300 cursor-pointer"
+        ></button>
+      </div>
     </main>
     <script src="./main.js"></script>
   </body>
