@@ -20,26 +20,28 @@ const updateDots = (index) => {
 
 // MAKING THE CAROUSEL
 const clickHandler = function (e) {
-  let childWidth = carousel.children[0].offsetWidth; //scrool width = width of one of carousel child element (carousel would scrool by this width)
-  const maxPosition = carousel.children.length - 1; // maximum amount of scrools
-
-  // control the left and right scrool positions of the carousel
   if (e.currentTarget.classList.contains("btn-next")) {
-    currentPosition++; // if the events current target (prevBtn/nextBtn) has a class of "btn-next or btn-prev", increase the value of the currentPosition variable by 1, thus making the carousel scroll to the child with index 1.
-    currentPosition > maxPosition
-      ? (currentPosition = maxPosition)
-      : currentPosition; // to ensure the scroll doesnt go beyond the total amound of child elements in the carousel
+    scroller("next");
   } else {
-    currentPosition--;
-    currentPosition < 0 ? (currentPosition = 0) : currentPosition;
+    scroller("prev");
+  }
+};
+
+const scroller = (direction) => {
+  let childWidth = carousel.children[0].offsetWidth;
+  const maxScroll = carousel.children.length;
+
+  if (direction === "next") {
+    currentPosition = (currentPosition + 1) % maxScroll;
+  } else {
+    currentPosition = (currentPosition - 1 + 2) % maxScroll;
   }
 
-  // implement the scrooling (left or right, depending on the result of the conditiional statement) of carousel child elements whenever the prev or nect buttons are clicked
   carousel.scrollTo({
     left: currentPosition * childWidth,
     behavior: "smooth",
   });
-  updateDots(currentPosition); // Ensures the dots black background moves simulteanousely with the carousel, thus when the next btn is clicked
+  updateDots(currentPosition);
 };
 
 nextBtns.forEach((nextBtn) => {
@@ -50,9 +52,18 @@ prevBtns.forEach((prevbtn) => {
 });
 
 carousel.addEventListener("scrollend", () => {
-  console.log(carousel.scrollLeft);
   currentPosition = Math.round(carousel.scrollLeft / carousel.clientWidth);
   updateDots(currentPosition);
+});
+
+let autoplay = setInterval(() => scroller("next"), 3000);
+
+carousel.addEventListener("mouseenter", () => {
+  clearInterval(autoplay);
+});
+
+carousel.addEventListener("mouseleave", () => {
+  autoplay = setInterval(() => scroller("next"), 3000);
 });
 
 dots.forEach((dot, index) => {
